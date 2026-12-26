@@ -93,18 +93,6 @@
    "hidden": false
   },
   {
-   "id": "i004",
-   "grade": "4",
-   "section": "ساينس",
-   "title": "الفصل الأول — Let's Find Living Organisms",
-   "meta": "98 صفحة · 3.4 ميجا · PDF",
-   "note": "",
-   "file": "files/chapter1-lets-find-living-organisms.pdf",
-   "thumb": "thumbs/ch1.jpg",
-   "alt": "أول صفحة من ملخص الفصل الأول",
-   "hidden": false
-  },
-  {
    "id": "i005",
    "grade": "4",
    "section": "ساينس",
@@ -114,6 +102,18 @@
    "file": "files/chapter2-eggs-and-larvae-pupae-and-adults.pdf",
    "thumb": "thumbs/ch2.jpg",
    "alt": "أول صفحة من ملخص الفصل الثاني",
+   "hidden": false
+  },
+  {
+   "id": "i004",
+   "grade": "4",
+   "section": "ساينس",
+   "title": "الفصل الأول — Let's Find Living Organisms",
+   "meta": "98 صفحة · 3.4 ميجا · PDF",
+   "note": "",
+   "file": "files/chapter1-lets-find-living-organisms.pdf",
+   "thumb": "thumbs/ch1.jpg",
+   "alt": "أول صفحة من ملخص الفصل الأول",
    "hidden": false
   },
   {
