@@ -59,3 +59,13 @@ button:disabled{opacity:.55;cursor:default}
 .item-actions button{padding:6px 10px;font-size:12px;border-radius:8px}
 details summary{cursor:pointer;font-weight:700;font-size:14px}
 #trash-list .item{opacity:.9}
+
+/* الموبايل: أزرار أكبر وتابات مش مقطوعة */
+@media (max-width:480px){
+  main{padding:12px}
+  .tabs{flex-wrap:wrap;overflow:visible}
+  .tabs button{flex:1 1 auto;text-align:center}
+  .item-actions button{padding:10px 12px;font-size:14px;min-height:44px}
+  .item img,.item .ph{width:48px;height:62px}
+  .bar{padding:10px 12px}
+}
