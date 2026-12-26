@@ -361,7 +361,36 @@ async function onLogin(ev) {
   }
 }
 
+async function onChangePassword(ev) {
+  ev.preventDefault();
+  const current = $('#pw-current').value;
+  const next = $('#pw-next').value;
+  const next2 = $('#pw-next2').value;
+  if (next !== next2) {
+    setStatus('#pw-status', 'التأكيد مش مطابق', true);
+    return;
+  }
+  if (next.length < 8) {
+    setStatus('#pw-status', 'كلمة السر الجديدة لازم ٨ حروف على الأقل', true);
+    return;
+  }
+  try {
+    setStatus('#pw-status', 'بحفظ…');
+    await api('/api/password', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ current, next }),
+    });
+    $('#pw-form').reset();
+    setStatus('#pw-status', 'اتغيرت. استخدمي الجديدة من المرة الجاية.');
+  } catch (err) {
+    const msg = String(err.message || err);
+    setStatus('#pw-status', msg === 'wrong_password' ? 'كلمة السر الحالية غلط' : msg, true);
+  }
+}
+
 $('#login-form').addEventListener('submit', onLogin);
+$('#pw-form').addEventListener('submit', onChangePassword);
 $('#upload-form').addEventListener('submit', onUpload);
 $('#edit-form').addEventListener('submit', onEdit);
 $('#new-btn').addEventListener('click', () => {

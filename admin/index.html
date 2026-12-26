@@ -100,6 +100,25 @@
 
     <div id="list"></div>
 
+    <details id="pw-box" class="card">
+      <summary>تغيير كلمة السر</summary>
+      <form id="pw-form" class="form">
+        <label>كلمة السر الحالية
+          <input id="pw-current" type="password" autocomplete="current-password" required>
+        </label>
+        <label>كلمة السر الجديدة (٨ حروف على الأقل)
+          <input id="pw-next" type="password" autocomplete="new-password" minlength="8" required>
+        </label>
+        <label>تأكيد كلمة السر الجديدة
+          <input id="pw-next2" type="password" autocomplete="new-password" minlength="8" required>
+        </label>
+        <div class="row">
+          <button class="primary" type="submit">حفظ كلمة السر</button>
+        </div>
+        <p class="status" id="pw-status"></p>
+      </form>
+    </details>
+
     <details id="trash-box" class="card">
       <summary>المحذوفات</summary>
       <div id="trash-list"></div>

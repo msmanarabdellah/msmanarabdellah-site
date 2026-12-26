@@ -72,3 +72,31 @@ export function json(data, status = 200, headers = {}) {
     headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...headers },
   });
 }
+
+export async function hashPassword(env, salt, password) {
+  const k = await crypto.subtle.importKey('raw', enc.encode(env.PASSWORD_PEPPER || ''), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sig = await crypto.subtle.sign('HMAC', k, enc.encode(salt + ':' + password));
+  return [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+export function makeSalt() {
+  const b = new Uint8Array(16);
+  crypto.getRandomValues(b);
+  return [...b].map((x) => x.toString(16).padStart(2, '0')).join('');
+}
+
+export async function verifyPassword(env, password) {
+  if (!password) return false;
+  const { readJsonFile } = await import('./gh.js');
+  let stored = null;
+  try {
+    stored = (await readJsonFile(env, 'content/auth.json')).data;
+  } catch (err) {
+    if (err && err.status === 404) stored = null;
+    else throw err;
+  }
+  if (stored && stored.salt && stored.hash) {
+    return safeEqual(await hashPassword(env, stored.salt, password), stored.hash);
+  }
+  return checkPassword(env, password);
+}

@@ -1,4 +1,4 @@
-import { checkPassword, makeSession, json } from '../_lib/auth.js';
+import { verifyPassword, makeSession, json } from '../_lib/auth.js';
 
 const attempts = new Map();
 
@@ -22,7 +22,12 @@ export async function onRequestPost({ request, env }) {
     return json({ error: 'bad_request' }, 400);
   }
 
-  const ok = await checkPassword(env, password);
+  let ok = false;
+  try {
+    ok = await verifyPassword(env, password);
+  } catch (err) {
+    return json({ error: 'storage', message: String(err.message || err) }, 503);
+  }
   if (!ok) {
     const cur = rec && rec.until > now ? rec : { count: 0, until: now + 15 * 60 * 1000 };
     cur.count += 1;
