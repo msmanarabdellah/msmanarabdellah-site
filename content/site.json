@@ -271,7 +271,8 @@
    "thumb": "thumbs/imy4eeeus-file-my4eedq8.jpg",
    "alt": "ملف تجربة — الإنستنكت",
    "hidden": false,
-   "trashed": false
+   "trashed": true,
+   "trashPath": "trash/imy4eeeus-file-my4eedq8.pdf"
   },
   {
    "id": "i018",
