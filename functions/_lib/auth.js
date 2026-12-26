@@ -73,10 +73,27 @@ export function json(data, status = 200, headers = {}) {
   });
 }
 
-export async function hashPassword(env, salt, password) {
+const PBKDF2_ITER = 60000;
+
+async function legacyHmacHex(env, salt, password) {
   const k = await crypto.subtle.importKey('raw', enc.encode(env.PASSWORD_PEPPER || ''), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   const sig = await crypto.subtle.sign('HMAC', k, enc.encode(salt + ':' + password));
   return [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+export async function pbkdf2Hex(env, salt, password, iter = PBKDF2_ITER) {
+  const km = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']);
+  const saltBytes = enc.encode(salt + ':' + (env.PASSWORD_PEPPER || ''));
+  const bits = await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', salt: saltBytes, iterations: iter, hash: 'SHA-256' },
+    km,
+    256
+  );
+  return [...new Uint8Array(bits)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+export async function hashPassword(env, salt, password, iter = PBKDF2_ITER) {
+  return pbkdf2Hex(env, salt, password, iter);
 }
 
 export function makeSalt() {
@@ -85,18 +102,40 @@ export function makeSalt() {
   return [...b].map((x) => x.toString(16).padStart(2, '0')).join('');
 }
 
-export async function verifyPassword(env, password) {
-  if (!password) return false;
+async function readStoredHash(env) {
   const { readJsonFile } = await import('./gh.js');
-  let stored = null;
   try {
-    stored = (await readJsonFile(env, 'content/auth.json')).data;
+    return (await readJsonFile(env, 'content/auth.json')).data;
   } catch (err) {
-    if (err && err.status === 404) stored = null;
-    else throw err;
+    if (err && err.status === 404) return null;
+    throw err;
   }
+}
+
+// ترجع {ok, needsRehash}. الهاش القديم (HMAC سريع) بيتحول لـPBKDF2 أول دخول ناجح.
+export async function verifyPassword(env, password) {
+  if (!password) return { ok: false, needsRehash: false };
+  const stored = await readStoredHash(env);
   if (stored && stored.salt && stored.hash) {
-    return safeEqual(await hashPassword(env, stored.salt, password), stored.hash);
+    if (stored.iter) {
+      const h = await pbkdf2Hex(env, stored.salt, password, Number(stored.iter) || PBKDF2_ITER);
+      return { ok: safeEqual(h, stored.hash), needsRehash: false };
+    }
+    const h = await legacyHmacHex(env, stored.salt, password);
+    return { ok: safeEqual(h, stored.hash), needsRehash: true };
   }
-  return checkPassword(env, password);
+  return { ok: await checkPassword(env, password), needsRehash: true };
+}
+
+export async function savePasswordHash(env, password) {
+  const { createBlob, commitEntries } = await import('./gh.js');
+  const salt = makeSalt();
+  const iter = PBKDF2_ITER;
+  const hash = await pbkdf2Hex(env, salt, password, iter);
+  const payload = { v: 2, algo: 'pbkdf2-sha256', iter, salt, hash, updated: new Date().toISOString() };
+  const bytes = new TextEncoder().encode(JSON.stringify(payload, null, 1));
+  let bin = '';
+  for (const b of bytes) bin += String.fromCharCode(b);
+  const blob = await createBlob(env, btoa(bin));
+  return commitEntries(env, [{ path: 'content/auth.json', mode: '100644', type: 'blob', sha: blob.sha }], 'تغيير كلمة السر');
 }

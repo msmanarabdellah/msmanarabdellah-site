@@ -1,4 +1,4 @@
-import { verifyPassword, makeSession, json } from '../_lib/auth.js';
+import { verifyPassword, savePasswordHash, makeSession, json } from '../_lib/auth.js';
 
 const attempts = new Map();
 
@@ -22,13 +22,13 @@ export async function onRequestPost({ request, env }) {
     return json({ error: 'bad_request' }, 400);
   }
 
-  let ok = false;
+  let res = { ok: false, needsRehash: false };
   try {
-    ok = await verifyPassword(env, password);
+    res = await verifyPassword(env, password);
   } catch (err) {
     return json({ error: 'storage', message: String(err.message || err) }, 503);
   }
-  if (!ok) {
+  if (!res.ok) {
     const cur = rec && rec.until > now ? rec : { count: 0, until: now + 15 * 60 * 1000 };
     cur.count += 1;
     attempts.set(ip, cur);
@@ -37,6 +37,9 @@ export async function onRequestPost({ request, env }) {
   }
 
   attempts.delete(ip);
+  if (res.needsRehash) {
+    try { await savePasswordHash(env, password); } catch (e) { /* ميسالش الدخول لو الترقية فشلت */ }
+  }
   const session = await makeSession(env.SESSION_SECRET, 12);
   return json({ ok: true }, 200, {
     'Set-Cookie': `admin_session=${encodeURIComponent(session)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=43200`,
