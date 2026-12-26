@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة التحكم — ملخصات منار عبد اللاه</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e6b5a'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='36' fill='%23faf7f0' text-anchor='middle'%3E%D9%85%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="brand">
+    <span class="dot"></span>
+    <div>
+      <b>لوحة التحكم</b>
+      <small>ملخصات منار عبد اللاه</small>
+    </div>
+  </div>
+  <div class="bar-actions">
+    <a class="ghost" id="site-link" href="https://msmanarabdellah.pages.dev" target="_blank" rel="noopener">الموقع</a>
+    <button class="ghost" id="logout" hidden>خروج</button>
+  </div>
+</header>
+
+<main>
+
+  <section id="login" class="card login" hidden>
+    <h1>دخول</h1>
+    <p class="hint">اكتبي كلمة السر عشان تفتحي لوحة التحكم.</p>
+    <form id="login-form" autocomplete="on">
+      <label for="pw">كلمة السر</label>
+      <input id="pw" type="password" autocomplete="current-password" required>
+      <button class="primary" type="submit">دخول</button>
+      <p class="err" id="login-err" role="alert"></p>
+    </form>
+  </section>
+
+  <section id="panel" hidden>
+    <div class="tabs" id="tabs"></div>
+
+    <div class="row">
+      <button class="primary" id="new-btn">+ ملف جديد</button>
+      <span class="muted" id="count-label"></span>
+    </div>
+
+    <form id="upload-form" class="card form" hidden>
+      <h2>ملف جديد</h2>
+      <label>الملف (PDF)
+        <input id="u-file" type="file" accept="application/pdf,.pdf" required>
+      </label>
+      <label>اسم الملف على الموقع
+        <input id="u-title" type="text" placeholder="مثال: ملخص الترم الأول — عربي وإنجليزي" required>
+      </label>
+      <label>المادة / القسم
+        <input id="u-section" type="text" list="section-list" placeholder="مثال: ساينس" required>
+      </label>
+      <label>سطر تحت الاسم (اختياري)
+        <input id="u-meta" type="text" placeholder="بيتكتب لوحده: عدد الصفحات · الحجم · PDF">
+      </label>
+      <label>ملاحظة صغيرة (اختياري)
+        <input id="u-note" type="text" placeholder="مثال: نفس الأسئلة ومعاها الإجابات.">
+      </label>
+      <div class="row">
+        <button class="primary" type="submit" id="u-submit">ارفع</button>
+        <button class="ghost" type="button" id="u-cancel">إلغاء</button>
+      </div>
+      <p class="status" id="u-status"></p>
+    </form>
+
+    <form id="edit-form" class="card form" hidden>
+      <h2>تعديل كارت</h2>
+      <label>الاسم
+        <input id="e-title" type="text" required>
+      </label>
+      <label>المادة / القسم
+        <input id="e-section" type="text" list="section-list">
+      </label>
+      <label>سطر تحت الاسم
+        <input id="e-meta" type="text">
+      </label>
+      <label>ملاحظة صغيرة
+        <input id="e-note" type="text">
+      </label>
+      <label>وصف الصورة (للقراءة الصوتية)
+        <input id="e-alt" type="text">
+      </label>
+      <div class="row">
+        <button class="primary" type="submit">حفظ</button>
+        <button class="ghost" type="button" id="e-cancel">إلغاء</button>
+      </div>
+      <p class="status" id="e-status"></p>
+    </form>
+
+    <datalist id="section-list"></datalist>
+
+    <div id="list"></div>
+
+    <details id="trash-box" class="card">
+      <summary>المحذوفات</summary>
+      <div id="trash-list"></div>
+    </details>
+  </section>
+
+  <p class="status" id="status"></p>
+</main>
+
+<script src="vendor/pdf.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
