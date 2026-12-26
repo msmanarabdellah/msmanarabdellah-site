@@ -271,7 +271,8 @@
    "thumb": "thumbs/imy4elpdp-file-my4elot2.jpg",
    "alt": "ملف تجربة ٢ — للتعديل",
    "hidden": false,
-   "trashed": false
+   "trashed": true,
+   "trashPath": "trash/imy4elpdp-file-my4elot2.pdf"
   },
   {
    "id": "i018",
