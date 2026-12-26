@@ -81,7 +81,7 @@ function itemCard(it, opts = {}) {
   const el = document.createElement('div');
   el.className = 'item';
   const thumb = it.thumb
-    ? '<img src="' + esc(it.thumb) + '" alt="" loading="lazy">'
+    ? '<img src="' + esc(it.thumb.charAt(0) === '/' ? it.thumb : '/' + it.thumb) + '" alt="" loading="lazy">'
     : '<div class="ph"></div>';
   el.innerHTML =
     thumb +
