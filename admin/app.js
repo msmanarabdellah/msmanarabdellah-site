@@ -21,10 +21,12 @@ function showPanel() {
 }
 
 async function api(path, opts = {}) {
-  const res = await fetch(path, { credentials: 'same-origin', ...opts });
+  const { noSessionRedirect, ...init } = opts;
+  const res = await fetch(path, { credentials: 'same-origin', ...init });
   let data = {};
   try { data = await res.json(); } catch { /* empty body */ }
   if (res.status === 401) {
+    if (noSessionRedirect) throw new Error(data.error || 'unauthorized');
     showLogin();
     throw new Error('انتهت الجلسة، ادخلي تاني');
   }
@@ -351,6 +353,7 @@ async function onLogin(ev) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ password: pw }),
+      noSessionRedirect: true,
     });
     $('#pw').value = '';
     showPanel();
@@ -380,6 +383,7 @@ async function onChangePassword(ev) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ current, next }),
+      noSessionRedirect: true,
     });
     $('#pw-form').reset();
     setStatus('#pw-status', 'اتغيرت. استخدمي الجديدة من المرة الجاية.');
