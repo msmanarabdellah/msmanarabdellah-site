@@ -73,9 +73,3 @@ export async function commitEntries(env, entries, message) {
   });
   return commit.sha;
 }
-
-export async function putJsonFile(env, path, data, message, extraEntries = []) {
-  const blob = await createBlob(env, btoa(unescape(encodeURIComponent(JSON.stringify(data, null, 1)))));
-  const entries = [{ path, mode: '100644', type: 'blob', sha: blob.sha }, ...extraEntries];
-  return commitEntries(env, entries, message);
-}
