@@ -1,8 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ANALYTICS = `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "af80f297a4e44a0eb2b8a1a1c3045b1a"}'></script>`;
-
 const ROOT = process.cwd();
 const DIST = path.join(ROOT, 'dist');
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/site.json'), 'utf8'));
@@ -131,7 +129,6 @@ ${body}
 
 ${FOOTER}
 
-${ANALYTICS}
 </body>
 </html>
 `;
@@ -204,7 +201,6 @@ ${cards}
 
 ${FOOTER}
 
-${ANALYTICS}
 </body>
 </html>
 `;
@@ -230,6 +226,6 @@ for (const g of data.grades) {
 }
 
 fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nDisallow: /admin\n`);
-fs.writeFileSync(path.join(DIST, '_headers'), `/admin/*\n  X-Robots-Tag: noindex\n  Cache-Control: no-store\n\n/files/*\n  Cache-Control: public, max-age=3600\n\n/thumbs/*\n  Cache-Control: public, max-age=86400\n`);
+fs.writeFileSync(path.join(DIST, '_headers'), `/admin/*\n  X-Robots-Tag: noindex\n  Cache-Control: no-transform\n\n/files/*\n  Cache-Control: public, max-age=3600\n\n/thumbs/*\n  Cache-Control: public, max-age=86400\n`);
 
 console.log('built', data.items.length, 'items,', data.grades.length, 'grades');
