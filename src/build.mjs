@@ -1,6 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+const ANALYTICS = `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "af80f297a4e44a0eb2b8a1a1c3045b1a"}'></script>`;
+
 const ROOT = process.cwd();
 const DIST = path.join(ROOT, 'dist');
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/site.json'), 'utf8'));
@@ -129,6 +131,7 @@ ${body}
 
 ${FOOTER}
 
+${ANALYTICS}
 </body>
 </html>
 `;
@@ -201,6 +204,7 @@ ${cards}
 
 ${FOOTER}
 
+${ANALYTICS}
 </body>
 </html>
 `;
