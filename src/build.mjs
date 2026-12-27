@@ -226,6 +226,6 @@ for (const g of data.grades) {
 }
 
 fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nDisallow: /admin\n`);
-fs.writeFileSync(path.join(DIST, '_headers'), `/admin/*\n  X-Robots-Tag: noindex\n  Cache-Control: no-transform\n\n/files/*\n  Cache-Control: public, max-age=3600\n\n/thumbs/*\n  Cache-Control: public, max-age=86400\n`);
+fs.writeFileSync(path.join(DIST, '_headers'), `/admin/*\n  X-Robots-Tag: noindex\n  Cache-Control: public, no-transform\n\n/files/*\n  Cache-Control: public, max-age=3600\n\n/thumbs/*\n  Cache-Control: public, max-age=86400\n`);
 
 console.log('built', data.items.length, 'items,', data.grades.length, 'grades');
