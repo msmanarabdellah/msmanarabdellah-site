@@ -1,6 +1,9 @@
 name: sync-english
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/sync-english.yml
 permissions:
   contents: write
 jobs:
