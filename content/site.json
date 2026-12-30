@@ -274,6 +274,30 @@
    "trashed": false
   },
   {
+   "id": "g4sci-reason-bank-simplified",
+   "grade": "4",
+   "section": "ساينس",
+   "title": "بنك أسئلة Give a reason — الصف الرابع — الترم الأول (نسخة مبسطة)",
+   "meta": "5 صفحات · ٥٥ سؤالًا · PDF · 202 كيلو",
+   "note": "كل إجابة جملة واحدة قصيرة في صميم السبب.",
+   "file": "files/g4-science-t1-reason-bank-simplified.pdf",
+   "thumb": "thumbs/reasonbank.jpg",
+   "alt": "أول صفحة من بنك أسئلة Give a reason — النسخة المبسطة",
+   "hidden": false
+  },
+  {
+   "id": "g4sci-what-happens-if-simplified",
+   "grade": "4",
+   "section": "ساينس",
+   "title": "بنك أسئلة What happens if — الصف الرابع — الترم الأول (نسخة مبسطة)",
+   "meta": "5 صفحات · ٦٢ سؤالًا · PDF · 226 كيلو",
+   "note": "كل إجابة جملة واحدة توصل النتيجة على طول.",
+   "file": "files/g4-science-t1-what-happens-if-simplified.pdf",
+   "thumb": "thumbs/whatif.jpg",
+   "alt": "أول صفحة من بنك أسئلة What happens if — النسخة المبسطة",
+   "hidden": false
+  },
+  {
    "id": "i018",
    "grade": "4",
    "section": "تكنولوجيا المعلومات والاتصالات (ICT)",
@@ -283,6 +307,18 @@
    "file": "files/ict-g4-t1-summary.pdf",
    "thumb": "thumbs/g4ict.jpg",
    "alt": "غلاف ملخص الـICT للصف الرابع",
+   "hidden": false
+  },
+  {
+   "id": "g4ict-exams-answer-key",
+   "grade": "4",
+   "section": "تكنولوجيا المعلومات والاتصالات (ICT)",
+   "title": "مفتاح إجابات 5 اختبارات ICT — الصف الرابع — الترم الأول",
+   "meta": "6 صفحات · إجابات ٥ اختبارات · PDF · 290 كيلو",
+   "note": "ورقة لكل امتحان: الإجابة إنجليزي وتحتها العربي.",
+   "file": "files/ict-g4-t1-exams-answer-key.pdf",
+   "thumb": "thumbs/ictkey.jpg",
+   "alt": "غلاف مفتاح إجابات اختبارات ICT للصف الرابع",
    "hidden": false
   },
   {
