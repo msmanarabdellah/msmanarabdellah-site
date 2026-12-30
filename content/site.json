@@ -20,11 +20,15 @@
      "countLabel": "ملف واحد"
     },
     {
+     "name": "إنجليزي (Connect Plus)",
+     "countLabel": "ملفين"
+    },
+    {
      "name": "التربية الدينية",
      "countLabel": "ملف واحد"
     }
    ],
-   "subjectSummary": "دراسات اجتماعية وساينس وICT وتربية دينية"
+   "subjectSummary": "دراسات اجتماعية وساينس وICT وإنجليزي وتربية دينية"
   },
   {
    "id": "5",
@@ -319,6 +323,30 @@
    "file": "files/ict-g4-t1-exams-answer-key.pdf",
    "thumb": "thumbs/ictkey.jpg",
    "alt": "غلاف مفتاح إجابات اختبارات ICT للصف الرابع",
+   "hidden": false
+  },
+  {
+   "id": "g4eng-grammar-t1",
+   "grade": "4",
+   "section": "إنجليزي (Connect Plus)",
+   "title": "شرح الجرامر — Connect Plus 4 · الترم الأول",
+   "meta": "29 صفحة · 9 دروس · 6 وحدات · PDF · 5.5 ميجا",
+   "note": "القاعدة بالإنجليزي وشرحها بالعربي، أمثلة وتدريب بعد كل قاعدة.",
+   "file": "files/g4-english-connect-plus-4-grammar-t1.pdf",
+   "thumb": "thumbs/english.jpg",
+   "alt": "غلاف شرح جرامر Connect Plus 4",
+   "hidden": false
+  },
+  {
+   "id": "g4eng-paragraphs-t1",
+   "grade": "4",
+   "section": "إنجليزي (Connect Plus)",
+   "title": "البراجرافز — Connect Plus 4 · الترم الأول",
+   "meta": "43 صفحة · 20 براجراف · 6 وحدات · PDF · 6.8 ميجا",
+   "note": "كل جملة لوحدها ومعناها بالعربي، كلمات مهمة، وخطة ومساحة للكتابة.",
+   "file": "files/g4-english-connect-plus-4-paragraphs-t1.pdf",
+   "thumb": "thumbs/english2.jpg",
+   "alt": "غلاف ملف البراجرافز Connect Plus 4",
    "hidden": false
   },
   {
